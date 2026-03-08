@@ -1,0 +1,30 @@
+# OpenEnv (mandatory)
+openenv-core>=0.2.0
+
+# RL & training
+gymnasium>=0.29.0
+stable-baselines3>=2.0.0
+torch>=2.0.0
+
+# API & validation
+fastapi>=0.104.0
+uvicorn[standard]>=0.24.0
+pydantic>=2.0.0
+
+# HTTP client (env calls mock API)
+httpx>=0.25.0
+
+# Workflow & data
+networkx>=3.0
+numpy>=1.24.0
+pandas>=2.0.0
+
+# Logging
+wandb>=0.15.0
+
+# Evaluation (optional - install if using Patronus SDK)
+# patronus-ai
+
+# Dev
+pytest>=7.0.0
+pytest-asyncio>=0.21.0

@@ -1,0 +1,46 @@
+version: "3.8"
+
+services:
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      - PYTHONPATH=/app
+    command: ["python", "-m", "uvicorn", "backend.api.app:app", "--host", "0.0.0.0", "--port", "8001"]
+
+  demo-backend:
+    build: .
+    ports:
+      - "8001:8001"
+    environment:
+      - PYTHONPATH=/app
+      - DISPATCH_API_URL=http://api:8001
+    command: ["python", "-m", "uvicorn", "demo.api.main:app", "--host", "0.0.0.0", "--port", "8001"]
+    depends_on:
+      - api
+
+  train:
+    build: .
+    environment:
+      - PYTHONPATH=/app
+      - WANDB_API_KEY=${WANDB_API_KEY:-}
+    command: ["python", "-m", "backend.train", "--steps", "10000", "--port", "8001"]
+    profiles:
+      - train
+
+  frontend:
+    image: node:20-alpine
+    working_dir: /app
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./demo/frontend:/app
+      - /app/node_modules
+    environment:
+      - NEXT_PUBLIC_DEMO_API_URL=http://localhost:8002
+    command: sh -c "npm install --legacy-peer-deps && npm run dev -- --hostname 0.0.0.0"
+    depends_on:
+      - demo-backend
+    profiles:
+      - demo
