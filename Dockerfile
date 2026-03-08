@@ -7,11 +7,12 @@ COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
 COPY backend/ ./backend/
-COPY run_demo_api.py .
 COPY demo/ ./demo/
+COPY run_demo_api.py .
+COPY app.py .
 
 ENV PYTHONPATH=/app
-EXPOSE 8000 8001
+EXPOSE 7860
 
-# Default: run mock API (override in compose for train/demo)
-CMD ["python", "-m", "uvicorn", "backend.api.app:app", "--host", "0.0.0.0", "--port", "8001"]
+# Hugging Face Spaces requires port 7860
+CMD ["python", "-m", "uvicorn", "app:app", "--host", "0.0.0.0", "--port", "7860"]

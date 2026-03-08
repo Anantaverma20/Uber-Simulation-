@@ -1,3 +1,8 @@
+---
+sdk: docker
+app_port: 7860
+---
+
 # Ride-Sharing Dispatch RL Environment (OpenEnv)
 
 Uber-style ride-dispatch reliability environment: workflow (request → match → fare → confirm → payment) with **drift** (schema, API, policy). The RL agent learns to repair failures and restore the workflow. Built with **OpenEnv** (mandatory), Gymnasium, Stable-Baselines3, and FastAPI.
